@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCore Diagnostic Center | Demo by Mayabin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0d7a8a;
+      --primary-dark: #0a5f6b;
+      --primary-light: #e6f4f7;
+      --accent: #00b8a9;
+      --accent-light: #d9f2ef;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --white: #ffffff;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(13, 122, 138, 0.06);
+      --shadow-md: 0 8px 24px rgba(13, 122, 138, 0.10);
+      --shadow-lg: 0 16px 40px rgba(13, 122, 138, 0.14);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--gray-800);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+    h3 { font-size: 1.25rem; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+    .section-title { margin-bottom: 12px; }
+    .section-subtitle {
+      color: var(--gray-600);
+      max-width: 620px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+    .section-header { text-align: center; margin-bottom: 48px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(13, 122, 138, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(13, 122, 138, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-light); transform: translateY(-2px); }
+    .btn-whatsapp {
+      background: #25D366;
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe5a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+    }
+    .btn-sm { padding: 10px 20px; font-size: 0.85rem; }
+
+    /* ============================================================
+       STICKY TOP WRAPPER
+       ============================================================ */
+    .top-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* ---------- Top CTA Bar ---------- */
+    .top-cta-bar {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary) 55%, var(--accent));
+      color: var(--white);
+      padding: 10px 0;
+    }
+    .top-cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .top-cta-text {
+      font-size: 0.88rem;
+      line-height: 1.35;
+      flex: 1;
+      min-width: 0;
+    }
+    .top-cta-text strong { font-weight: 700; }
+    .top-cta-bar .btn-whatsapp {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gray-200);
+      box-shadow: 0 2px 12px rgba(13, 122, 138, 0.06);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gray-700);
+      padding: 9px 14px;
+      border-radius: 100px;
+      transition: var(--transition);
+      line-height: 1;
+    }
+    .nav-links a svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2;
+      flex-shrink: 0;
+      color: var(--primary);
+      transition: var(--transition);
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-links a:hover svg { color: var(--primary-dark); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: var(--primary-light);
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--primary-dark);
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-menu-btn svg { width: 22px; height: 22px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: linear-gradient(160deg, var(--primary-light) 0%, var(--white) 60%);
+      padding: 80px 0 60px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-content h1 { margin-bottom: 20px; color: var(--gray-800); }
+    .hero-content h1 span { color: var(--primary); }
+    .hero-content p {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+    .hero-stat-number {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+    }
+    .hero-stat-label { font-size: 0.82rem; color: var(--gray-600); }
+    .hero-image { position: relative; }
+    .hero-image img {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+    .hero-image::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      background: var(--accent-light);
+      border-radius: calc(var(--radius) + 12px);
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    /* ---------- Trust Strip ---------- */
+    .trust-strip { background: var(--primary-dark); color: white; padding: 28px 0; }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .trust-item .number {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      display: block;
+    }
+    .trust-item .label { font-size: 0.82rem; opacity: 0.85; }
+
+    /* ---------- Services ---------- */
+    .services { padding: 80px 0; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: var(--accent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .service-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+      border-color: transparent;
+    }
+    .service-card:hover::after { opacity: 1; }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--primary-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .service-card h3 { margin-bottom: 10px; color: var(--gray-800); }
+    .service-card p { font-size: 0.9rem; color: var(--gray-600); margin-bottom: 18px; }
+    .service-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .service-link:hover { gap: 8px; }
+
+    /* ---------- Why Choose Us ---------- */
+    .why-choose { background: var(--gray-50); padding: 80px 0; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+    .why-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1px solid var(--gray-200);
+      transition: var(--transition);
+    }
+    .why-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+    .why-icon {
+      width: 46px; height: 46px;
+      background: var(--accent-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+    .why-card h4 { font-family: 'Outfit', sans-serif; font-size: 1.05rem; margin-bottom: 8px; }
+    .why-card p { font-size: 0.88rem; color: var(--gray-600); }
+
+    /* ---------- Doctors ---------- */
+    .doctors { padding: 80px 0; }
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .doctor-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+      transition: var(--transition);
+    }
+    .doctor-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .doctor-card img { width: 100%; height: 220px; object-fit: cover; }
+    .doctor-info { padding: 20px; }
+    .doctor-info h4 { font-family: 'Outfit', sans-serif; font-size: 1.05rem; margin-bottom: 4px; }
+    .doctor-role { font-size: 0.82rem; color: var(--primary); font-weight: 500; margin-bottom: 8px; }
+    .doctor-exp { font-size: 0.82rem; color: var(--gray-600); }
+
+    /* ---------- Gallery ---------- */
+    .gallery { background: var(--gray-50); padding: 80px 0; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .gallery-item {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13, 122, 138, 0.5), transparent 50%);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ---------- Testimonials ---------- */
+    .testimonials { padding: 80px 0; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: var(--transition);
+    }
+    .testimonial-card:hover { box-shadow: var(--shadow-sm); }
+    .stars { color: #f59e0b; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 12px; }
+    .testimonial-text { font-size: 0.92rem; color: var(--gray-700); margin-bottom: 18px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .author-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+    }
+    .author-name { font-weight: 600; font-size: 0.88rem; }
+    .author-label { font-size: 0.78rem; color: var(--gray-600); }
+
+    /* ---------- Contact ---------- */
+    .contact { background: var(--primary-dark); color: var(--white); padding: 80px 0; }
+    .contact .section-label { background: rgba(255, 255, 255, 0.15); color: var(--white); }
+    .contact .section-subtitle { color: rgba(255, 255, 255, 0.8); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .contact-info h3 { margin-bottom: 16px; color: var(--white); }
+    .contact-info p { color: rgba(255, 255, 255, 0.8); margin-bottom: 28px; font-size: 0.95rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 18px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 14px; }
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-label {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .contact-item-value { font-weight: 500; font-size: 0.95rem; }
+    .demo-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 2px 8px;
+      border-radius: 100px;
+      margin-left: 6px;
+      vertical-align: middle;
+      letter-spacing: 0.04em;
+    }
+
+    /* Demo notice under contact info */
+    .demo-notice {
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .demo-notice strong { color: var(--accent); }
+
+    .contact-form {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      color: var(--gray-800);
+    }
+    .contact-form h3 { margin-bottom: 6px; color: var(--gray-800); }
+    .contact-form > p { font-size: 0.88rem; color: var(--gray-600); margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--gray-700);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--gray-800);
+      transition: var(--transition);
+      background: var(--gray-50);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 122, 138, 0.12);
+      background: var(--white);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-note { font-size: 0.78rem; color: var(--gray-600); margin-top: 12px; text-align: center; }
+    .form-success {
+      display: none;
+      background: var(--accent-light);
+      color: var(--primary-dark);
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 16px;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .form-success strong { display: block; margin-bottom: 4px; font-weight: 700; }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      background: var(--gray-800);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 48px 0 28px;
+      font-size: 0.85rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+    .footer-brand .logo { color: var(--white); margin-bottom: 12px; }
+    .footer-brand p { max-width: 320px; font-size: 0.85rem; line-height: 1.7; }
+    .footer h5 {
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .footer ul li { margin-bottom: 8px; }
+    .footer ul a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+    .footer-bottom .credit { color: var(--accent); font-weight: 600; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-image img { height: 320px; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .nav-cta .btn-primary { display: none; }
+
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        padding: 12px 24px 20px;
+        gap: 4px;
+        border-bottom: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-md);
+      }
+      .nav-links.active a {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        justify-content: flex-start;
+      }
+      .nav-links.active a svg { width: 18px; height: 18px; }
+
+      .top-cta-text { font-size: 0.78rem; }
+      .top-cta-bar .btn { padding: 8px 14px; font-size: 0.78rem; }
+
+      .hero { padding: 48px 0 40px; }
+      .hero-stats { gap: 24px; }
+      .hero-image img { height: 260px; }
+
+      .services, .why-choose, .doctors, .gallery, .testimonials, .contact { padding: 56px 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 560px) {
+      .top-cta-bar { padding: 8px 0; }
+      .top-cta-inner { gap: 10px; }
+      .top-cta-text { font-size: 0.72rem; line-height: 1.3; }
+      .top-cta-bar .btn { padding: 7px 11px; font-size: 0.72rem; gap: 5px; }
+      .top-cta-bar .btn svg { width: 13px; height: 13px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 18px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { text-align: center; }
+      .trust-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== STICKY TOP WRAPPER ===== -->
+  <div class="top-sticky">
+
+    <!-- Top CTA Bar — Mayabin-এর WhatsApp (রিয়েল) -->
+    <div class="top-cta-bar">
+      <div class="container top-cta-inner">
+        <p class="top-cta-text">
+          এটা <strong>Mayabin</strong> এর তৈরি ডেমো — এরকম ওয়েবসাইট বানাতে চান?
+        </p>
+        <a href="https://wa.me/8801975627689" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container navbar-inner">
+        <a href="#" class="logo">
+          <span class="logo-icon">M</span>
+          MediCore
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#services">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                <path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/>
+                <circle cx="20" cy="10" r="2"/>
+              </svg>
+              Services
+            </a>
+          </li>
+          <li>
+            <a href="#why-us">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
+              </svg>
+              Why Us
+            </a>
+          </li>
+          <li>
+            <a href="#doctors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              Our Team
+            </a>
+          </li>
+          <li>
+            <a href="#gallery">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+              </svg>
+              Gallery
+            </a>
+          </li>
+          <li>
+            <a href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Contact
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="#contact" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2v4"/>
+              <path d="M16 2v4"/>
+              <rect width="18" height="18" x="3" y="4" rx="2"/>
+              <path d="M3 10h18"/>
+            </svg>
+            Book a Test
+          </a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="6" y2="6"/>
+              <line x1="4" x2="20" y1="12" y2="12"/>
+              <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="section-label">Trusted Diagnostic Care</span>
+        <h1>Accurate Results. <span>Compassionate</span> Care.</h1>
+        <p>MediCore Diagnostic Center brings advanced laboratory testing and imaging services closer to you. Fast reports, expert technologists, and a patient-first approach—every single time.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">Explore Services</a>
+          <a href="#contact" class="btn btn-outline">Book a Test</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-number">15+</div>
+            <div class="hero-stat-label">Years of Experience</div>
+          </div>
+          <div>
+            <div class="hero-stat-number">50K+</div>
+            <div class="hero-stat-label">Tests Conducted</div>
+          </div>
+          <div>
+            <div class="hero-stat-number">4.8★</div>
+            <div class="hero-stat-label">Patient Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.pexels.com/photos/8460346/pexels-photo-8460346.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Healthcare worker examining blood sample in test tubes" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST STRIP ===== -->
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <span class="number">24/7</span>
+        <span class="label">Emergency Support</span>
+      </div>
+      <div class="trust-item">
+        <span class="number">100%</span>
+        <span class="label">Accredited Lab</span>
+      </div>
+      <div class="trust-item">
+        <span class="number">6hr</span>
+        <span class="label">Average Report Time</span>
+      </div>
+      <div class="trust-item">
+        <span class="number">30+</span>
+        <span class="label">Expert Technologists</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Our Services</span>
+        <h2 class="section-title">Comprehensive Diagnostic Services</h2>
+        <p class="section-subtitle">From routine blood work to advanced imaging, we offer a full spectrum of diagnostic tests under one roof.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🩸</div>
+          <h3>Pathology & Blood Tests</h3>
+          <p>Complete blood count, glucose, lipid profile, liver function, and hundreds of specialized tests.</p>
+          <span class="service-link">Learn more →</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🩻</div>
+          <h3>Digital X-Ray & Imaging</h3>
+          <p>High-resolution X-ray, ultrasound, and ECG services with quick turnaround and expert interpretation.</p>
+          <span class="service-link">Learn more →</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">❤️</div>
+          <h3>Cardiology Diagnostics</h3>
+          <p>ECG, echocardiography, and cardiac risk profiling to keep your heart health in check.</p>
+          <span class="service-link">Learn more →</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧬</div>
+          <h3>Molecular & PCR Testing</h3>
+          <p>Accurate molecular diagnostics including PCR-based tests for infectious diseases.</p>
+          <span class="service-link">Learn more →</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🩺</div>
+          <h3>Health Checkup Packages</h3>
+          <p>Tailored preventive health packages for individuals, couples, and corporate wellness programs.</p>
+          <span class="service-link">Learn more →</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧪</div>
+          <h3>Specialized Assays</h3>
+          <p>Hormone panels, tumor markers, allergy testing, and other specialized diagnostic assays.</p>
+          <span class="service-link">Learn more →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="why-choose" id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Why MediCore</span>
+        <h2 class="section-title">Why Patients Trust Us</h2>
+        <p class="section-subtitle">We combine advanced technology with a human touch to deliver diagnostic excellence.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">🎯</div>
+          <h4>Accurate & Reliable</h4>
+          <p>Our labs are equipped with the latest analyzers and follow strict quality control protocols.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">⚡</div>
+          <h4>Fast Turnaround</h4>
+          <p>Most routine reports are delivered within 6 hours, with digital copies sent directly to you.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🤝</div>
+          <h4>Patient-First Approach</h4>
+          <p>Comfortable sampling rooms, gentle phlebotomists, and clear communication at every step.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔒</div>
+          <h4>Confidential & Secure</h4>
+          <p>Your health data is handled with strict privacy controls and secure digital reporting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DOCTORS ===== -->
+  <section class="doctors" id="doctors">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Our Team</span>
+        <h2 class="section-title">Meet Our Experts</h2>
+        <p class="section-subtitle">Experienced pathologists and technologists dedicated to accurate diagnosis.</p>
+      </div>
+      <div class="doctors-grid">
+        <div class="doctor-card">
+          <img src="https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dr. Farhana Rahman" loading="lazy">
+          <div class="doctor-info">
+            <h4>Dr. Farhana Rahman</h4>
+            <div class="doctor-role">Chief Pathologist</div>
+            <div class="doctor-exp">MBBS, MD (Pathology) · 12 years experience</div>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <img src="https://images.pexels.com/photos/8376232/pexels-photo-8376232.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dr. Kamrul Hasan" loading="lazy">
+          <div class="doctor-info">
+            <h4>Dr. Kamrul Hasan</h4>
+            <div class="doctor-role">Consultant Radiologist</div>
+            <div class="doctor-exp">MBBS, DMRD · 10 years experience</div>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <img src="https://images.pexels.com/photos/5452201/pexels-photo-5452201.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dr. Nusrat Jahan" loading="lazy">
+          <div class="doctor-info">
+            <h4>Dr. Nusrat Jahan</h4>
+            <div class="doctor-role">Clinical Microbiologist</div>
+            <div class="doctor-exp">MBBS, M.Phil (Microbiology) · 8 years experience</div>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <img src="https://images.pexels.com/photos/4226256/pexels-photo-4226256.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tanvir Ahmed" loading="lazy">
+          <div class="doctor-info">
+            <h4>Tanvir Ahmed</h4>
+            <div class="doctor-role">Senior Lab Technologist</div>
+            <div class="doctor-exp">BSc in Medical Technology · 7 years experience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Our Facility</span>
+        <h2 class="section-title">Inside MediCore</h2>
+        <p class="section-subtitle">A glimpse of our modern lab, imaging rooms, and patient care areas.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.pexels.com/photos/8460346/pexels-photo-8460346.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Blood sample analysis" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.pexels.com/photos/4031818/pexels-photo-4031818.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Laboratory equipment" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.pexels.com/photos/5722163/pexels-photo-5722163.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Microscope examination" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sample collection tubes" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Patient Stories</span>
+        <h2 class="section-title">What Our Patients Say</h2>
+        <p class="section-subtitle">Real feedback from people who trusted us with their health.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"The staff was incredibly gentle during my blood test. Reports came the same day and the doctor explained everything clearly."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SA</div>
+            <div>
+              <div class="author-name">Sadia Akter</div>
+              <div class="author-label">Dhanmondi, Dhaka</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"I needed an urgent X-ray and they accommodated me immediately. Clean facility and very professional team."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RH</div>
+            <div>
+              <div class="author-name">Rafiqul Haque</div>
+              <div class="author-label">Mirpur, Dhaka</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★☆</div>
+          <p class="testimonial-text">"Affordable health checkup package with comprehensive tests. Booking was very convenient and the staff were helpful."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">NJ</div>
+            <div>
+              <div class="author-name">Nusrat Jahan</div>
+              <div class="author-label">Uttara, Dhaka</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Book Your Test Today</h2>
+        <p class="section-subtitle">Fill out the form below and our team will get back to you shortly.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p>Have questions about a test, report, or health package? Our support team is ready to help.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div>
+                <div class="contact-item-label">Address</div>
+                <div class="contact-item-value">House 12, Road 5, Dhanmondi, Dhaka 1205</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div>
+                <div class="contact-item-label">Phone <span class="demo-tag">Demo</span></div>
+                <div class="contact-item-value">+880 1XXX-XXXXXX</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              <div>
+                <div class="contact-item-label">Email <span class="demo-tag">Demo</span></div>
+                <div class="contact-item-value">hello@medicore.demo</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕒</div>
+              <div>
+                <div class="contact-item-label">Hours</div>
+                <div class="contact-item-value">Sat–Thu: 8:00 AM – 9:00 PM · Fri: 3:00 PM – 9:00 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Demo notice -->
+          <div class="demo-notice">
+            <strong>⚠️ ডেমো সাইট:</strong> এটি একটি ডেমো ওয়েবসাইট, তাই এখানে রেন্ডম (ফেইক) নাম্বার ও ইমেইল ব্যবহার করা হয়েছে। ফর্ম সাবমিট করলেও কোনো মেসেজ কোথাও যাবে না।
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Request a Callback</h3>
+          <p>Fill the form — this is a demo, no data will be sent.</p>
+          <form id="demoForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="01XXXXXXXXX" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="service">Service Needed</label>
+                <select id="service" required>
+                  <option value="">Select a service</option>
+                  <option>Pathology & Blood Tests</option>
+                  <option>Digital X-Ray & Imaging</option>
+                  <option>Cardiology Diagnostics</option>
+                  <option>Molecular & PCR Testing</option>
+                  <option>Health Checkup Package</option>
+                  <option>Other / Not Sure</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Message (optional)</label>
+              <textarea id="message" placeholder="Any specific test or question..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              Send Message
+            </button>
+            <div class="form-success" id="formSuccess">
+              <strong>✅ ধন্যবাদ!</strong>
+              এটি একটি ডেমো সাইট — আপনার তথ্য কোথাও পাঠানো হয়নি।
+            </div>
+            <p class="form-note">ডেমো সাইট হওয়ায় ফর্ম সাবমিট করলেও কোনো ডেটা পাঠানো হয় না।</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-icon">M</span>
+            MediCore
+          </div>
+          <p>Professional diagnostic services with a patient-first approach. Accurate results, compassionate care.</p>
+        </div>
+        <div>
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#why-us">Why Choose Us</a></li>
+            <li><a href="#doctors">Our Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#services">Pathology</a></li>
+            <li><a href="#services">Imaging</a></li>
+            <li><a href="#services">Cardiology</a></li>
+            <li><a href="#services">Health Packages</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 MediCore Diagnostic Center. Demo website — random contact info used.</span>
+        <span class="credit">এটা Mayabin এর তৈরি ডেমো</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // ============================================================
+    // DEMO FORM — শুধু সাকসেস মেসেজ দেখায়, কোথাও ডেটা যায় না
+    // ============================================================
+    const demoForm = document.getElementById('demoForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    demoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // শুধু সাকসেস মেসেজ দেখাও — কোনো WhatsApp/API কল নেই
+      formSuccess.style.display = 'block';
+      demoForm.reset();
+
+      // ৬ সেকেন্ড পর মেসেজ লুকাও
+      setTimeout(() => { formSuccess.style.display = 'none'; }, 6000);
+    });
+
+    // Smooth scroll with sticky offset
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          const stickyOffset = document.querySelector('.top-sticky').offsetHeight + 16;
+          const top = targetEl.getBoundingClientRect().top + window.pageYOffset - stickyOffset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
